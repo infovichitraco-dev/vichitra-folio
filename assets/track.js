@@ -80,7 +80,7 @@
     if(/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) method = 'whatsapp';
     else if(/^mailto:/.test(href)) method = 'email';
     else if(/^tel:/.test(href)) method = 'call';
-    else if(/instagram\.com/.test(href)) method = 'instagram';
+    else if(/instagram\.com\/(?!reel\/)/.test(href)) method = 'instagram';
     if(!method) return;
     send('contact_click', {method:method, service:serviceOf(a), placement:placementOf(a), section:sectionOf(a)});
   }, true);
